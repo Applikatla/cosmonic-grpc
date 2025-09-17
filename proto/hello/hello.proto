@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package pam.hello.v1;
+
+option go_package = "x/hello/types";
+
+import "google/api/annotations.proto";
+
+// Service
+service Hello {
+
+    // RPC for a sample hello message store
+    rpc StoreHelloMessage (StoreHelloMessageRequest) returns (StoreHelloMessageResponse) {
+        option(google.api.http) = {
+            post: "/hello/v1/hello",
+            body: "*"
+        };
+    }
+
+    // RPC for a smaple hello message get
+    rpc GetHelloMessage (GetHelloMessageRequest) returns (GetHelloMessageResponse) {
+        option(google.api.http) = {
+            get: "/hello/v1/hello/{id}"
+        };
+    }
+}
+
+// Message storeHelloMessageRequest
+message StoreHelloMessageRequest {
+    string message = 1;
+}
+
+// Message store Hello Message
+message StoreHelloMessageResponse {
+    int64 id = 1;
+}
+
+// Message getHelloMessageRequest
+message GetHelloMessageRequest{
+    int64 id = 1;
+}
+
+// Message getHelloMessageResponse
+message GetHelloMessageResponse {
+    string message = 1;
+}
