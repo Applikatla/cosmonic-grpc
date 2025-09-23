@@ -1,46 +1,45 @@
 syntax = "proto3";
 
-package pam.hello.v1;
+package cosmonic.hello.v1;
 
-option go_package = "x/hello/types";
+option go_package = "github.com/Applikatla/minimal_grpc_setup_go/x/hello/types";
 
 import "google/api/annotations.proto";
 
-// Service
+// Hello Service
 service Hello {
-
-    // RPC for a sample hello message store
+    // RPC for storing a sample hello message
     rpc StoreHelloMessage (StoreHelloMessageRequest) returns (StoreHelloMessageResponse) {
-        option(google.api.http) = {
+        option (google.api.http) = {
             post: "/hello/v1/hello",
             body: "*"
         };
     }
 
-    // RPC for a smaple hello message get
+    // RPC for retrieving a sample hello message
     rpc GetHelloMessage (GetHelloMessageRequest) returns (GetHelloMessageResponse) {
-        option(google.api.http) = {
+        option (google.api.http) = {
             get: "/hello/v1/hello/{id}"
         };
     }
 }
 
-// Message storeHelloMessageRequest
+// Request to store a hello message
 message StoreHelloMessageRequest {
     string message = 1;
 }
 
-// Message store Hello Message
+// Response after storing hello message
 message StoreHelloMessageResponse {
     int64 id = 1;
 }
 
-// Message getHelloMessageRequest
-message GetHelloMessageRequest{
+// Request to get a hello message
+message GetHelloMessageRequest {
     int64 id = 1;
 }
 
-// Message getHelloMessageResponse
+// Response with hello message
 message GetHelloMessageResponse {
     string message = 1;
 }

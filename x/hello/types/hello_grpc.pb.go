@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v3.21.12
-// source: proto/hello/hello.proto
+// source: hello.proto
 
 package types
 
@@ -19,19 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Hello_StoreHelloMessage_FullMethodName = "/pam.hello.v1.Hello/StoreHelloMessage"
-	Hello_GetHelloMessage_FullMethodName   = "/pam.hello.v1.Hello/GetHelloMessage"
+	Hello_StoreHelloMessage_FullMethodName = "/cosmonic.hello.v1.Hello/StoreHelloMessage"
+	Hello_GetHelloMessage_FullMethodName   = "/cosmonic.hello.v1.Hello/GetHelloMessage"
 )
 
 // HelloClient is the client API for Hello service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Service
+// Hello Service
 type HelloClient interface {
-	// RPC for a sample hello message store
+	// RPC for storing a sample hello message
 	StoreHelloMessage(ctx context.Context, in *StoreHelloMessageRequest, opts ...grpc.CallOption) (*StoreHelloMessageResponse, error)
-	// RPC for a smaple hello message get
+	// RPC for retrieving a sample hello message
 	GetHelloMessage(ctx context.Context, in *GetHelloMessageRequest, opts ...grpc.CallOption) (*GetHelloMessageResponse, error)
 }
 
@@ -67,11 +67,11 @@ func (c *helloClient) GetHelloMessage(ctx context.Context, in *GetHelloMessageRe
 // All implementations must embed UnimplementedHelloServer
 // for forward compatibility.
 //
-// Service
+// Hello Service
 type HelloServer interface {
-	// RPC for a sample hello message store
+	// RPC for storing a sample hello message
 	StoreHelloMessage(context.Context, *StoreHelloMessageRequest) (*StoreHelloMessageResponse, error)
-	// RPC for a smaple hello message get
+	// RPC for retrieving a sample hello message
 	GetHelloMessage(context.Context, *GetHelloMessageRequest) (*GetHelloMessageResponse, error)
 	mustEmbedUnimplementedHelloServer()
 }
@@ -150,7 +150,7 @@ func _Hello_GetHelloMessage_Handler(srv interface{}, ctx context.Context, dec fu
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Hello_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "pam.hello.v1.Hello",
+	ServiceName: "cosmonic.hello.v1.Hello",
 	HandlerType: (*HelloServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -163,5 +163,5 @@ var Hello_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "proto/hello/hello.proto",
+	Metadata: "hello.proto",
 }

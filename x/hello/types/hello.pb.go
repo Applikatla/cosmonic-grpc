@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.9
 // 	protoc        v3.21.12
-// source: proto/hello/hello.proto
+// source: hello.proto
 
 package types
 
@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Message storeHelloMessageRequest
+// Request to store a hello message
 type StoreHelloMessageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
@@ -32,7 +32,7 @@ type StoreHelloMessageRequest struct {
 
 func (x *StoreHelloMessageRequest) Reset() {
 	*x = StoreHelloMessageRequest{}
-	mi := &file_proto_hello_hello_proto_msgTypes[0]
+	mi := &file_hello_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *StoreHelloMessageRequest) String() string {
 func (*StoreHelloMessageRequest) ProtoMessage() {}
 
 func (x *StoreHelloMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_hello_hello_proto_msgTypes[0]
+	mi := &file_hello_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *StoreHelloMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreHelloMessageRequest.ProtoReflect.Descriptor instead.
 func (*StoreHelloMessageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_hello_hello_proto_rawDescGZIP(), []int{0}
+	return file_hello_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *StoreHelloMessageRequest) GetMessage() string {
@@ -67,7 +67,7 @@ func (x *StoreHelloMessageRequest) GetMessage() string {
 	return ""
 }
 
-// Message store Hello Message
+// Response after storing hello message
 type StoreHelloMessageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -77,7 +77,7 @@ type StoreHelloMessageResponse struct {
 
 func (x *StoreHelloMessageResponse) Reset() {
 	*x = StoreHelloMessageResponse{}
-	mi := &file_proto_hello_hello_proto_msgTypes[1]
+	mi := &file_hello_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -89,7 +89,7 @@ func (x *StoreHelloMessageResponse) String() string {
 func (*StoreHelloMessageResponse) ProtoMessage() {}
 
 func (x *StoreHelloMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_hello_hello_proto_msgTypes[1]
+	mi := &file_hello_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -102,7 +102,7 @@ func (x *StoreHelloMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreHelloMessageResponse.ProtoReflect.Descriptor instead.
 func (*StoreHelloMessageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_hello_hello_proto_rawDescGZIP(), []int{1}
+	return file_hello_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *StoreHelloMessageResponse) GetId() int64 {
@@ -112,7 +112,7 @@ func (x *StoreHelloMessageResponse) GetId() int64 {
 	return 0
 }
 
-// Message getHelloMessageRequest
+// Request to get a hello message
 type GetHelloMessageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -122,7 +122,7 @@ type GetHelloMessageRequest struct {
 
 func (x *GetHelloMessageRequest) Reset() {
 	*x = GetHelloMessageRequest{}
-	mi := &file_proto_hello_hello_proto_msgTypes[2]
+	mi := &file_hello_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -134,7 +134,7 @@ func (x *GetHelloMessageRequest) String() string {
 func (*GetHelloMessageRequest) ProtoMessage() {}
 
 func (x *GetHelloMessageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_hello_hello_proto_msgTypes[2]
+	mi := &file_hello_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -147,7 +147,7 @@ func (x *GetHelloMessageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHelloMessageRequest.ProtoReflect.Descriptor instead.
 func (*GetHelloMessageRequest) Descriptor() ([]byte, []int) {
-	return file_proto_hello_hello_proto_rawDescGZIP(), []int{2}
+	return file_hello_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetHelloMessageRequest) GetId() int64 {
@@ -157,7 +157,7 @@ func (x *GetHelloMessageRequest) GetId() int64 {
 	return 0
 }
 
-// Message getHelloMessageResponse
+// Response with hello message
 type GetHelloMessageResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Message       string                 `protobuf:"bytes,1,opt,name=message,proto3" json:"message,omitempty"`
@@ -167,7 +167,7 @@ type GetHelloMessageResponse struct {
 
 func (x *GetHelloMessageResponse) Reset() {
 	*x = GetHelloMessageResponse{}
-	mi := &file_proto_hello_hello_proto_msgTypes[3]
+	mi := &file_hello_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -179,7 +179,7 @@ func (x *GetHelloMessageResponse) String() string {
 func (*GetHelloMessageResponse) ProtoMessage() {}
 
 func (x *GetHelloMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_hello_hello_proto_msgTypes[3]
+	mi := &file_hello_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -192,7 +192,7 @@ func (x *GetHelloMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHelloMessageResponse.ProtoReflect.Descriptor instead.
 func (*GetHelloMessageResponse) Descriptor() ([]byte, []int) {
-	return file_proto_hello_hello_proto_rawDescGZIP(), []int{3}
+	return file_hello_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetHelloMessageResponse) GetMessage() string {
@@ -202,11 +202,11 @@ func (x *GetHelloMessageResponse) GetMessage() string {
 	return ""
 }
 
-var File_proto_hello_hello_proto protoreflect.FileDescriptor
+var File_hello_proto protoreflect.FileDescriptor
 
-const file_proto_hello_hello_proto_rawDesc = "" +
+const file_hello_proto_rawDesc = "" +
 	"\n" +
-	"\x17proto/hello/hello.proto\x12\fpam.hello.v1\x1a\x1cgoogle/api/annotations.proto\"4\n" +
+	"\vhello.proto\x12\x11cosmonic.hello.v1\x1a\x1cgoogle/api/annotations.proto\"4\n" +
 	"\x18StoreHelloMessageRequest\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage\"+\n" +
 	"\x19StoreHelloMessageResponse\x12\x0e\n" +
@@ -214,35 +214,35 @@ const file_proto_hello_hello_proto_rawDesc = "" +
 	"\x16GetHelloMessageRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\"3\n" +
 	"\x17GetHelloMessageResponse\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage2\x88\x02\n" +
-	"\x05Hello\x12\x80\x01\n" +
-	"\x11StoreHelloMessage\x12&.pam.hello.v1.StoreHelloMessageRequest\x1a'.pam.hello.v1.StoreHelloMessageResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/hello/v1/hello\x12|\n" +
-	"\x0fGetHelloMessage\x12$.pam.hello.v1.GetHelloMessageRequest\x1a%.pam.hello.v1.GetHelloMessageResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/hello/v1/hello/{id}B\x0fZ\rx/hello/typesb\x06proto3"
+	"\amessage\x18\x01 \x01(\tR\amessage2\x9d\x02\n" +
+	"\x05Hello\x12\x8a\x01\n" +
+	"\x11StoreHelloMessage\x12+.cosmonic.hello.v1.StoreHelloMessageRequest\x1a,.cosmonic.hello.v1.StoreHelloMessageResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/hello/v1/hello\x12\x86\x01\n" +
+	"\x0fGetHelloMessage\x12).cosmonic.hello.v1.GetHelloMessageRequest\x1a*.cosmonic.hello.v1.GetHelloMessageResponse\"\x1c\x82\xd3\xe4\x93\x02\x16\x12\x14/hello/v1/hello/{id}B;Z9github.com/Applikatla/minimal_grpc_setup_go/x/hello/typesb\x06proto3"
 
 var (
-	file_proto_hello_hello_proto_rawDescOnce sync.Once
-	file_proto_hello_hello_proto_rawDescData []byte
+	file_hello_proto_rawDescOnce sync.Once
+	file_hello_proto_rawDescData []byte
 )
 
-func file_proto_hello_hello_proto_rawDescGZIP() []byte {
-	file_proto_hello_hello_proto_rawDescOnce.Do(func() {
-		file_proto_hello_hello_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_hello_hello_proto_rawDesc), len(file_proto_hello_hello_proto_rawDesc)))
+func file_hello_proto_rawDescGZIP() []byte {
+	file_hello_proto_rawDescOnce.Do(func() {
+		file_hello_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_hello_proto_rawDesc), len(file_hello_proto_rawDesc)))
 	})
-	return file_proto_hello_hello_proto_rawDescData
+	return file_hello_proto_rawDescData
 }
 
-var file_proto_hello_hello_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_proto_hello_hello_proto_goTypes = []any{
-	(*StoreHelloMessageRequest)(nil),  // 0: pam.hello.v1.StoreHelloMessageRequest
-	(*StoreHelloMessageResponse)(nil), // 1: pam.hello.v1.StoreHelloMessageResponse
-	(*GetHelloMessageRequest)(nil),    // 2: pam.hello.v1.GetHelloMessageRequest
-	(*GetHelloMessageResponse)(nil),   // 3: pam.hello.v1.GetHelloMessageResponse
+var file_hello_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_hello_proto_goTypes = []any{
+	(*StoreHelloMessageRequest)(nil),  // 0: cosmonic.hello.v1.StoreHelloMessageRequest
+	(*StoreHelloMessageResponse)(nil), // 1: cosmonic.hello.v1.StoreHelloMessageResponse
+	(*GetHelloMessageRequest)(nil),    // 2: cosmonic.hello.v1.GetHelloMessageRequest
+	(*GetHelloMessageResponse)(nil),   // 3: cosmonic.hello.v1.GetHelloMessageResponse
 }
-var file_proto_hello_hello_proto_depIdxs = []int32{
-	0, // 0: pam.hello.v1.Hello.StoreHelloMessage:input_type -> pam.hello.v1.StoreHelloMessageRequest
-	2, // 1: pam.hello.v1.Hello.GetHelloMessage:input_type -> pam.hello.v1.GetHelloMessageRequest
-	1, // 2: pam.hello.v1.Hello.StoreHelloMessage:output_type -> pam.hello.v1.StoreHelloMessageResponse
-	3, // 3: pam.hello.v1.Hello.GetHelloMessage:output_type -> pam.hello.v1.GetHelloMessageResponse
+var file_hello_proto_depIdxs = []int32{
+	0, // 0: cosmonic.hello.v1.Hello.StoreHelloMessage:input_type -> cosmonic.hello.v1.StoreHelloMessageRequest
+	2, // 1: cosmonic.hello.v1.Hello.GetHelloMessage:input_type -> cosmonic.hello.v1.GetHelloMessageRequest
+	1, // 2: cosmonic.hello.v1.Hello.StoreHelloMessage:output_type -> cosmonic.hello.v1.StoreHelloMessageResponse
+	3, // 3: cosmonic.hello.v1.Hello.GetHelloMessage:output_type -> cosmonic.hello.v1.GetHelloMessageResponse
 	2, // [2:4] is the sub-list for method output_type
 	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
@@ -250,26 +250,26 @@ var file_proto_hello_hello_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_proto_hello_hello_proto_init() }
-func file_proto_hello_hello_proto_init() {
-	if File_proto_hello_hello_proto != nil {
+func init() { file_hello_proto_init() }
+func file_hello_proto_init() {
+	if File_hello_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_hello_hello_proto_rawDesc), len(file_proto_hello_hello_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hello_proto_rawDesc), len(file_hello_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_proto_hello_hello_proto_goTypes,
-		DependencyIndexes: file_proto_hello_hello_proto_depIdxs,
-		MessageInfos:      file_proto_hello_hello_proto_msgTypes,
+		GoTypes:           file_hello_proto_goTypes,
+		DependencyIndexes: file_hello_proto_depIdxs,
+		MessageInfos:      file_hello_proto_msgTypes,
 	}.Build()
-	File_proto_hello_hello_proto = out.File
-	file_proto_hello_hello_proto_goTypes = nil
-	file_proto_hello_hello_proto_depIdxs = nil
+	File_hello_proto = out.File
+	file_hello_proto_goTypes = nil
+	file_hello_proto_depIdxs = nil
 }
