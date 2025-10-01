@@ -113,20 +113,22 @@ proto-gen: check-tools
 		if [ -d "$(PROTO_ROOT)/$$mod" ]; then \
 			echo " -> module: $$mod"; \
 			mkdir -p $(X_ROOT)/$$mod/types; \
+			mkdir -p docs/swagger; \
 			( \
 				cd $(PROTO_ROOT)/$$mod >/dev/null || exit 1; \
 				FILES=$$(find . -maxdepth 1 -name "*.proto" -print); \
 				if [ -n "$$FILES" ]; then \
-					$(PROTOC) -I. -I$(abspath $(THIRD_PARTY)) \
+					$(PROTOC) -I. -I$(abspath $(THIRD_PARTY)) -I$(abspath $(PROTO_ROOT)) \
 						$(GO_OUT_OPTS)$(abspath $(X_ROOT)/$$mod/types) \
 						$(GO_GRPC_OUT_OPTS)$(abspath $(X_ROOT)/$$mod/types) \
 						$(GW_OUT_OPTS)$(abspath $(X_ROOT)/$$mod/types) \
+						--openapiv2_out=logtostderr=true:$(abspath docs/swagger) \
 						$$FILES || exit 1; \
 				fi; \
 			); \
 		fi \
-		done
-	@echo "✅ Protos generated."
+	done
+	@echo "✅ Protos + Swagger generated."
 
 proto-verify: proto-gen
 	@echo "🔐 Verifying generated files are reproducible (double-generation diff)..."

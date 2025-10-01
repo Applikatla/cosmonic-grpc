@@ -4,14 +4,16 @@ import (
 	"context"
 	"log"
 	"net"
-	"net/http"
 	"os"
 
 	"github.com/Applikatla/minimal_grpc_setup_go/app"
 	"github.com/Applikatla/minimal_grpc_setup_go/internal/db"
 	hello "github.com/Applikatla/minimal_grpc_setup_go/x/hello"
+	"github.com/gin-gonic/gin"
 	"github.com/grpc-ecosystem/grpc-gateway/runtime"
 	"github.com/joho/godotenv"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -22,6 +24,7 @@ func main() {
 	if err := godotenv.Load(); err != nil {
 		log.Fatal("Error loading .env file")
 	}
+
 	// postgres config
 	cfg := db.Config{
 		Host:     os.Getenv("HOST"),
@@ -46,7 +49,7 @@ func main() {
 	}
 
 	// create app
-	myApp := app.NewApp(dataBaseConn)
+	myApp := app.NewApp()
 
 	// Reg hello module
 	myApp.RegisterModule(hello.NewModule(dataBaseConn))
@@ -78,12 +81,29 @@ func main() {
 	for _, m := range myApp.Module {
 		_ = m.RegisterGateway(ctx, gwmux, "localhost:50051", opts)
 	}
-	// http
-	httpServer := &http.Server{
-		Addr:    ":3000",
-		Handler: gwmux,
-	}
+	// // http
+	// httpServer := &http.Server{
+	// 	Addr:    ":3000",
+	// 	Handler: gwmux,
+	// }
 
-	log.Println("🌍 HTTP Gateway on : http://localhost:3000/")
-	log.Fatal(httpServer.ListenAndServe())
+	// log.Println("🌍 HTTP Gateway on : http://localhost:3000/")
+	// log.Fatal(httpServer.ListenAndServe())
+
+	// Gin server
+	r := gin.Default()
+	// Mount gRPC-Gateway under /api
+	r.Any("/api/*any", gin.WrapH(gwmux))
+	// Serve generated swagger JSON files
+	r.Static("/docs/swagger", "./docs/swagger")
+	// Swagger UI embedded (no need to download files)
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(
+		swaggerFiles.Handler,
+		ginSwagger.URL("http://localhost:3000/docs/swagger/hello.swagger.json"), // 👈 point to your generated JSON
+	))
+
+	log.Println("🌍 HTTP Gateway + Swagger on :3000")
+	if err := r.Run(":3000"); err != nil {
+		log.Fatalf("server error: %v", err)
+	}
 }
