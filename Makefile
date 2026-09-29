@@ -2,13 +2,14 @@
 # Configuration
 # ====================================================================================
 
-SHELL := /usr/bin/bash
+SHELL := bash
 
 GO := go
 GOBIN := $(shell $(GO) env GOBIN)
 ifeq (,$(GOBIN))
 GOBIN := $(shell $(GO) env GOPATH)/bin
 endif
+export PATH := $(GOBIN):$(PATH)
 
 PROTOC := protoc
 PROTO_ROOT := proto
@@ -22,8 +23,8 @@ SERVER_PKG := ./cmd/server
 # protoc plugin versions (pin where helpful; cosmos-style tooling)
 PG_GO := google.golang.org/protobuf/cmd/protoc-gen-go@latest
 PG_GRPC := google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
-PG_GW := github.com/grpc-ecosystem/grpc-gateway/protoc-gen-grpc-gateway@v1.16.0
-PG_SWAG := github.com/grpc-ecosystem/grpc-gateway/protoc-gen-swagger@v1.16.0
+PG_GW := github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@latest
+PG_OPENAPI := github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@latest
 
 # Generator options
 GO_OUT_OPTS := --go_out=paths=source_relative:
@@ -73,17 +74,18 @@ install-tools:
 	@$(GO) install $(PG_GO)
 	@$(GO) install $(PG_GRPC)
 	@$(GO) install $(PG_GW)
-	@$(GO) install $(PG_SWAG)
+	@$(GO) install $(PG_OPENAPI)
 	@command -v buf >/dev/null 2>&1 || echo "ℹ️  Optional: install buf from https://buf.build (for proto-lint)"
 	@command -v golangci-lint >/dev/null 2>&1 || echo "ℹ️  Optional: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
 	@echo "✅ Tools installation step completed"
 
 check-tools:
 	@echo "🔎 Checking required tools..."
-	@command -v $(PROTOC) >/dev/null || { echo "❌ missing: protoc"; exit 1; }
-	@command -v protoc-gen-go >/dev/null || { echo "❌ missing: protoc-gen-go"; exit 1; }
-	@command -v protoc-gen-go-grpc >/dev/null || { echo "❌ missing: protoc-gen-go-grpc"; exit 1; }
-	@command -v protoc-gen-grpc-gateway >/dev/null || { echo "❌ missing: protoc-gen-grpc-gateway"; exit 1; }
+	@command -v $(PROTOC) >/dev/null || { echo "❌ missing: protoc (macOS: 'brew install protobuf' | Ubuntu/Debian: 'sudo apt install protobuf-compiler')"; exit 1; }
+	@command -v protoc-gen-go >/dev/null || { echo "❌ missing: protoc-gen-go (run 'make install-tools')"; exit 1; }
+	@command -v protoc-gen-go-grpc >/dev/null || { echo "❌ missing: protoc-gen-go-grpc (run 'make install-tools')"; exit 1; }
+	@command -v protoc-gen-grpc-gateway >/dev/null || { echo "❌ missing: protoc-gen-grpc-gateway (run 'make install-tools')"; exit 1; }
+	@command -v protoc-gen-openapiv2 >/dev/null || { echo "❌ missing: protoc-gen-openapiv2 (run 'make install-tools')"; exit 1; }
 	@echo "✅ All required tools found"
 
 print-versions:

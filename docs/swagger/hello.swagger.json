@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "Hello"
+      "name": "Hello",
+      "description": "Hello Service"
     }
   ],
   "consumes": [

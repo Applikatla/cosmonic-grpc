@@ -7,7 +7,7 @@ import (
 	"github.com/Applikatla/minimal_grpc_setup_go/x/hello/keeper"
 	"github.com/Applikatla/minimal_grpc_setup_go/x/hello/service"
 	pb "github.com/Applikatla/minimal_grpc_setup_go/x/hello/types"
-	"github.com/grpc-ecosystem/grpc-gateway/runtime"
+	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
 	"gorm.io/gorm"
 )
